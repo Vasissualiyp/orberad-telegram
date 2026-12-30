@@ -1,13 +1,13 @@
 """Writing to an agent: attach, replies, @name, photos and held messages."""
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_telegram import attach as attach_module
-from actl_telegram.inbound import Ctx
-from actl_telegram.update import Update
 from asked import permission
 from harness import AppWorld
+from orberad_telegram import attach as attach_module
+from orberad_telegram.inbound import Ctx
+from orberad_telegram.update import Update
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 20
 JPG = b"\xff\xd8\xff\xe0" + b"0" * 20

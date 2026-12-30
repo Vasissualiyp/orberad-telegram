@@ -4,11 +4,11 @@ import logging
 
 import pytest
 
-from actl_telegram import update as updates
-from actl_telegram.chat import Reply, Tap
-from actl_telegram.inbound import STEPS, Inbound
 from fake_bot_api import BOB
 from fakes import World
+from orberad_telegram import update as updates
+from orberad_telegram.chat import Reply, Tap
+from orberad_telegram.inbound import STEPS, Inbound
 
 
 class H(World):
@@ -93,14 +93,14 @@ def test_a_failing_step_neither_leaks_nor_falls_through(h, caplog):
 
 
 def test_a_refusal_of_core_is_shown_as_it_is(h):
-    from agentctl_core.kernel.errors import Refused
+    from orberad.kernel.errors import Refused
 
     def refuse(ctx):
-        raise Refused("host_down", "box2 does not answer: try <actl hosts>")
+        raise Refused("host_down", "box2 does not answer: try <orberad hosts>")
 
     h.inbound.register("attach", refuse)
     h.says("hi there")
-    assert texts(h) == ["box2 does not answer: try <actl hosts>"]
+    assert texts(h) == ["box2 does not answer: try <orberad hosts>"]
 
 
 def test_forwarded_reaches_no_step(h):

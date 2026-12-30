@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import pytest
 
-from actl_telegram.botapi import Bot, BotError, Unlinked, keyboard
 from fake_bot_api import ALICE, BOB
+from orberad_telegram.botapi import Bot, BotError, Unlinked, keyboard
 
 
 @dataclass(frozen=True)
@@ -191,7 +191,7 @@ def test_the_proxy_of_the_environment_is_not_used(api, monkeypatch):
         monkeypatch.setenv(name, "http://127.0.0.1:9")
     for name in ("no_proxy", "NO_PROXY"):
         monkeypatch.delenv(name, raising=False)
-    assert make_bot(api).me()["username"] == "actl_demo_bot"
+    assert make_bot(api).me()["username"] == "orberad_demo_bot"
 
 
 def test_the_token_is_in_no_error_log_or_repr(api, caplog):

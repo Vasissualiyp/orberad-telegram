@@ -10,14 +10,14 @@ import itertools
 import logging
 from dataclasses import dataclass, field
 
-from agentctl_core.auth.channels import PromptChanged
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.auth.channels import PromptChanged
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_telegram.botapi import Bot
-from actl_telegram.chat import Chat
-from actl_telegram.links import Link, Links
-from actl_telegram.state import Memory
 from fake_bot_api import ALICE, BOB, BOT_ID
+from orberad_telegram.botapi import Bot
+from orberad_telegram.chat import Chat
+from orberad_telegram.links import Link, Links
+from orberad_telegram.state import Memory
 
 
 @dataclass
@@ -158,7 +158,7 @@ class World:
             monotonic=self.clock.now,
             sleep=self.clock.sleep,
         )
-        self.chat = Chat(self.bot, self.links, self.memory, logging.getLogger("actl.telegram"))
+        self.chat = Chat(self.bot, self.links, self.memory, logging.getLogger("orberad.telegram"))
 
     @property
     def alice(self):

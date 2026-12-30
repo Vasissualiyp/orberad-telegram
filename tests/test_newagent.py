@@ -3,13 +3,13 @@
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.agent import Limit
+from orberad.kernel.errors import Refused
+from orberad.model.agent import Limit
 
-from actl_telegram import newagent
-from actl_telegram.inbound import Ctx
-from actl_telegram.update import Update
 from harness import AppWorld
+from orberad_telegram import newagent
+from orberad_telegram.inbound import Ctx
+from orberad_telegram.update import Update
 
 
 @pytest.fixture

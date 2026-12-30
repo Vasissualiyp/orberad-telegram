@@ -11,8 +11,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.auth.stepup import StepUp
-from agentctl_core.testing import browser, plugins, web
+from orberad.auth.stepup import StepUp
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -60,7 +60,7 @@ def look(page, name: str) -> None:
 def test_not_set_up(tmp_path, size, theme):
     home = plugins.home_with(ROOT, tmp_path / "home")
     with (
-        web.ServerProcess(env={"ACTL_HOME": str(home)}) as server,
+        web.ServerProcess(env={"ORBERAD_HOME": str(home)}) as server,
         browser.browser_page("chromium", SIZES[size], theme) as page,
     ):
         watch = browser.watch_console(page)
@@ -94,7 +94,7 @@ def test_link_a_chat_and_set_it(api, tmp_path, tmux_socket, real_tmux_bin, size,
         code = page.get_by_test_id("telegram-code")
         expect(code).to_contain_text("/pair ")
         expect(page.get_by_role("link", name="Open the bot in Telegram")).to_have_attribute(
-            "href", f"https://t.me/actl_demo_bot?start={code.inner_text().split()[1]}"
+            "href", f"https://t.me/orberad_demo_bot?start={code.inner_text().split()[1]}"
         )
         expect(rights).to_be_visible()  # and beside the code
         look(page, f"code-{size}-{theme}")

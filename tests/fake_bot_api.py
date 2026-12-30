@@ -26,7 +26,7 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 BOT_ID = 800900100
-BOT_NAME = "actl_demo_bot"
+BOT_NAME = "orberad_demo_bot"
 ALICE, BOB = 700100200, 700100201
 TAGS = {"b", "i", "u", "s", "code", "pre", "a"}
 CHECKED = ("sendMessage", "editMessageText", "editMessageReplyMarkup", "sendPhoto")

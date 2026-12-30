@@ -5,17 +5,17 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import UTC, datetime
 
-from agentctl_core.model.fleet import Card, Fleet, HostRef, HostRow
-from agentctl_core.model.lifecycle import KindInfo, StartOptions
-from agentctl_core.model.turns import PaneText, Turn, TurnPage
+from orberad.model.fleet import Card, Fleet, HostRef, HostRow
+from orberad.model.lifecycle import KindInfo, StartOptions
+from orberad.model.turns import PaneText, Turn, TurnPage
 
-from actl_telegram import config
-from actl_telegram import update as updates
-from actl_telegram.app import App
-from actl_telegram.botapi import Bot
-from actl_telegram.links import Link
 from fake_bot_api import ALICE, BOB, BOT_ID
 from fakes import Clock, FakeChannel, Store
+from orberad_telegram import config
+from orberad_telegram import update as updates
+from orberad_telegram.app import App
+from orberad_telegram.botapi import Bot
+from orberad_telegram.links import Link
 
 
 def stamp(epoch: float) -> str:
@@ -135,7 +135,7 @@ class AppWorld:
             monotonic=self.clock.now,
         )
         self.app.set_bot_id(BOT_ID)
-        self.app.username = "actl_demo_bot"
+        self.app.username = "orberad_demo_bot"
         self.app.spawn = lambda target, *args: target(*args)
         users = {"alice": ALICE, "bob": BOB}
         self.link = {n: Link(self.channel.add(users[n]), users[n], BOT_ID) for n in link}

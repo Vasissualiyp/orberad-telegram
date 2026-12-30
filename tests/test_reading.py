@@ -3,16 +3,16 @@
 import re
 
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.fleet import HostRow, Project
+from orberad.kernel.errors import Refused
+from orberad.model.fleet import HostRow, Project
 
-from actl_telegram import reading, render, say
-from actl_telegram.app import Req
-from actl_telegram.inbound import Ctx
-from actl_telegram.say import Voice
-from actl_telegram.update import Update
 from fake_bot_api import plain_of as say_plain
 from harness import AppWorld, card
+from orberad_telegram import reading, render, say
+from orberad_telegram.app import Req
+from orberad_telegram.inbound import Ctx
+from orberad_telegram.say import Voice
+from orberad_telegram.update import Update
 
 SECRET = "canaryword"  # stands for any text an agent wrote
 

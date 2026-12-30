@@ -2,11 +2,11 @@
 
 import pytest
 
-from actl_telegram import pusher
-from actl_telegram.notifier import Notifier, kind_of
-from actl_telegram.state import Memory
 from asked import permission, question
 from harness import AppWorld, card, stamp
+from orberad_telegram import pusher
+from orberad_telegram.notifier import Notifier, kind_of
+from orberad_telegram.state import Memory
 
 
 class W(AppWorld):

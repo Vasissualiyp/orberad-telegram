@@ -4,12 +4,12 @@ lies across the place where a text is cut. And two chats that answer one prompt.
 import re
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_telegram import notifier, prompts, pusher, say
 from asked import options, permission
 from fake_bot_api import ALICE, units
 from harness import AppWorld
+from orberad_telegram import notifier, prompts, pusher, say
 
 KEY = "ghp_" + "a1B2" * 9
 NAME = "<b>x</b> @bob /unpair"

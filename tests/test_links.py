@@ -1,8 +1,8 @@
 """Who is linked comes from core; chats.json holds preferences only."""
 
-from actl_telegram.links import Link, Links, clean_prefs, silent
 from fake_bot_api import ALICE, BOB, BOT_ID
 from fakes import FakeChannel, Store
+from orberad_telegram.links import Link, Links, clean_prefs, silent
 
 
 def make(bot=BOT_ID):

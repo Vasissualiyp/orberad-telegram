@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-import actl_telegram
-from actl_telegram import registry
-from actl_telegram.registry import RegistryError, parse
+import orberad_telegram
+from orberad_telegram import registry
+from orberad_telegram.registry import RegistryError, parse
 
 ONLY_ON_THE_PAGE = ("kill", "delete", "force", "trust", "setting_core", "switch_model", "dismiss")
 HELP = {"summary": "s", "usage": "u", "examples": ["e"]}
@@ -16,7 +16,7 @@ BASE = {
     "page": [{"id": "home", "title": "Start", "rows": [["build.run"]], **HELP}],
     "action": [{"id": "build.run", "label": "Build", "run": {"handler": "help:show"}, **HELP}],
 }
-SOURCE = Path(actl_telegram.__file__).parent
+SOURCE = Path(orberad_telegram.__file__).parent
 
 
 def changed(section, field, value):

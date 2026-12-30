@@ -4,8 +4,8 @@ import re
 
 import pytest
 
-from actl_telegram import help, registry, say
 from harness import AppWorld
+from orberad_telegram import help, registry, say
 
 REG = registry.load()
 ENTRIES = [*REG.actions, *REG.pages, *REG.topics, "", "all", "states"]

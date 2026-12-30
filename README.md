@@ -1,7 +1,7 @@
-# actl-telegram
+# orberad-telegram
 
 See, read and answer your coding agents from a private Telegram chat with your own bot. A plugin of
-[agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+[Orberad](https://github.com/Vasissualiyp/orberad).
 
 <img src="docs/screenshots/message-permission.png" width="390" alt="A message that shows a permission prompt with a button for each option">
 
@@ -19,17 +19,17 @@ A chat can never stop or delete an agent, trust a folder, change core's settings
 
 ## What you need
 
-- agentctl-core, interface 1.18 or newer (below 2). No other plugin.
+- Orberad, interface 1.18 or newer (below 2). No other plugin.
 - A Telegram account, and a bot of your own that nothing else uses.
 - Optional: Chromium, to send screens as pictures.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) and check it with `actl doctor`.
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad) and check it with `orberad doctor`.
 2. Add the plugin. It shows what it declares and asks before it installs:
 
    ```
-   actl plugin add https://github.com/Vasissualiyp/actl-telegram
+   orberad plugin add https://github.com/Vasissualiyp/orberad-telegram
    ```
 
 3. **Make a bot.**
@@ -50,7 +50,7 @@ A chat can never stop or delete an agent, trust a folder, change core's settings
    chmod 600 ~/.config/tg-token
    ```
 
-5. Add to `config.toml`, then `actl web restart`:
+5. Add to `config.toml`, then `orberad web restart`:
 
    ```toml
    [plugins.telegram]
@@ -60,30 +60,30 @@ A chat can never stop or delete an agent, trust a folder, change core's settings
 
 6. **Link your chat.** Linking gives the chat rights over your agents: whoever uses it can read them, write
    to them, start new ones and answer their prompts, as far as `config.toml` allows. Open the page
-   *Telegram* and press *Link a chat*, or run `actl telegram pair`. Send the `/pair CODE` it shows to your
+   *Telegram* and press *Link a chat*, or run `orberad telegram pair`. Send the `/pair CODE` it shows to your
    bot. The bot answers "This chat is linked". A code lasts 5 minutes and works once. A link made by the
    command line can read and write, but not answer prompts. When the page asks "Confirm it is you", use your
-   passkey, your password or the code of `actl web login code`.
+   passkey, your password or the code of `orberad web login code`.
 
-7. See that it works: the page says *Running*, `actl telegram status` lists the chat, and *Send a test* on
+7. See that it works: the page says *Running*, `orberad telegram status` lists the chat, and *Send a test* on
    the page sends a message.
 
 **From a checkout** instead of step 2:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-telegram"]
+paths = ["~/src/orberad-telegram"]
 ```
 
 **Update, switch off, remove** (restart the web server after each):
 
 ```
-actl plugin update telegram
-actl plugin disable telegram     # back on: actl plugin enable telegram
-actl plugin remove telegram      # --purge also deletes its state and settings
+orberad plugin update telegram
+orberad plugin disable telegram     # back on: orberad plugin enable telegram
+orberad plugin remove telegram      # --purge also deletes its state and settings
 ```
 
-**Unlink a chat** with *Unlink* on the page or on core's Devices page, `actl telegram unpair`, or `/unpair`
+**Unlink a chat** with *Unlink* on the page or on core's Devices page, `orberad telegram unpair`, or `/unpair`
 in the chat.
 
 ## Allow answers
@@ -108,8 +108,8 @@ the agent still waits.
 
 *Drawn from the message the plugin sends; not a screenshot of Telegram.*
 
-For agents on another machine, `actl` must be reachable there over ssh: see core's
-[docs/hosts.md](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/hosts.md).
+For agents on another machine, `orberad` must be reachable there over ssh: see core's
+[docs/hosts.md](https://github.com/Vasissualiyp/orberad/blob/main/docs/hosts.md).
 
 ## Use it
 
@@ -182,7 +182,7 @@ address or program, or widens what leaves the computer.
 - Ten wrong codes sent while a code waits stop linking for 15 minutes. Linked chats go on.
 - The token is read from your file and never shown or logged. Every program that runs as you can read that
   file. Plugins run with your rights and are not sandboxed.
-- An agent that runs `actl telegram` is refused. This guards against mistakes, not against a program that
+- An agent that runs `orberad telegram` is refused. This guards against mistakes, not against a program that
   hides where it comes from: to core that is you at the command line. What it links can read and write, but
   not answer prompts. The page shows every linked chat.
 - The plugin talks to the address in `api_base` only, without redirects or proxies.
@@ -205,7 +205,7 @@ In a checkout, with core installed in the same Python environment:
 
 ```sh
 scripts/check full       # lint, tests, JavaScript tests, browser tests
-actl plugin check .
+orberad plugin check .
 ```
 
 To try the bot by hand without Telegram, run the stand-in Bot API, open the address it prints, and set

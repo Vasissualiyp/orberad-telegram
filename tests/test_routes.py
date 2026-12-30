@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_telegram import routes
 from harness import AppWorld
+from orberad_telegram import routes
 
 
 @pytest.fixture
@@ -20,9 +20,9 @@ def request(body=None, answer_from=("telegram.chat",)):
 
 def test_status_says_state_chats_and_answers(w):
     w.app.status.persist = True
-    w.app.status.set("polling", bot="actl_demo_bot")
+    w.app.status.set("polling", bot="orberad_demo_bot")
     found = routes.status(w.app, request())
-    assert found["state"] == "polling" and found["bot"] == "actl_demo_bot"
+    assert found["state"] == "polling" and found["bot"] == "orberad_demo_bot"
     assert found["answers"] == {"allowed": True, "why": ""}
     (chat,) = found["chats"]
     assert chat["device"] == w.device and chat["answers"] is True

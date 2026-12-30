@@ -3,7 +3,7 @@
 import re
 
 import pytest
-from agentctl_core.kernel.errors import ActlError, Refused
+from orberad.kernel.errors import OrberadError, Refused
 
 from asked import options, permission
 from fake_bot_api import BOB
@@ -133,13 +133,13 @@ def test_a_changed_prompt_is_not_answered_and_the_new_one_is_shown(w):
 
 def test_the_refusal_of_core_is_shown_whole(w):
     mid = w.ask()
-    way_out = "box2 runs an older actl; update it there, then answer again."
+    way_out = "box2 runs an older orberad; update it there, then answer again."
     w.channel.raises = Refused("host_down", way_out, relay="old")
     w.taps(YES, mid)
     assert way_out in w.last() and w.buttons(mid) == []
 
 
-@pytest.mark.parametrize("error", [ActlError("timeout", "slow"), Refused("host_down", "x")])
+@pytest.mark.parametrize("error", [OrberadError("timeout", "slow"), Refused("host_down", "x")])
 def test_when_it_is_not_known_whether_it_arrived_it_says_so(w, error):
     mid = w.ask()
     w.channel.raises = error

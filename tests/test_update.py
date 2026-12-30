@@ -2,8 +2,8 @@
 
 import pytest
 
-from actl_telegram.update import parse
 from fake_bot_api import ALICE
+from orberad_telegram.update import parse
 
 PERSON = {"id": ALICE, "is_bot": False, "first_name": "Alice"}
 PRIVATE = {"id": ALICE, "type": "private"}

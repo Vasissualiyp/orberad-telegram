@@ -5,12 +5,12 @@ import threading
 
 import pytest
 
-from actl_telegram.botapi import Bot
-from actl_telegram.config import TokenError
-from actl_telegram.poll import Poller, locked
-from actl_telegram.status import Status
 from fake_bot_api import BOT_ID
 from fakes import Clock, Store
+from orberad_telegram.botapi import Bot
+from orberad_telegram.config import TokenError
+from orberad_telegram.poll import Poller, locked
+from orberad_telegram.status import Status
 
 
 class Harness:
@@ -44,7 +44,7 @@ class Harness:
 
 @pytest.fixture
 def h(api, tmp_path, monkeypatch):
-    monkeypatch.setattr("actl_telegram.poll.POLL_S", 0)
+    monkeypatch.setattr("orberad_telegram.poll.POLL_S", 0)
     return Harness(api, tmp_path)
 
 
@@ -54,7 +54,7 @@ def test_what_waited_is_backlog_and_what_comes_later_is_not(api, h):
     api.alice.says("now")
     h.steps()
     assert h.got == [("while away", True), ("now", False)]
-    assert h.now_state == "polling" and h.state.data["bot"] == "actl_demo_bot"
+    assert h.now_state == "polling" and h.state.data["bot"] == "orberad_demo_bot"
     assert len(h.ready) == 1
 
 
@@ -137,7 +137,7 @@ def test_no_token_says_why(api, h):
 
 
 def test_only_one_process_polls(api, h, tmp_path, monkeypatch):
-    monkeypatch.setattr("actl_telegram.poll.LOCK_EVERY_S", 0.05)
+    monkeypatch.setattr("orberad_telegram.poll.LOCK_EVERY_S", 0.05)
     stop = threading.Event()
     with locked(tmp_path / "poll.lock") as mine:
         assert mine
@@ -177,9 +177,9 @@ def test_the_loop_stops_within_twelve_seconds(api, tmp_path):
 
 
 def test_forbidden_methods_are_in_no_source():
-    import actl_telegram
+    import orberad_telegram
 
-    root = actl_telegram.__path__[0]
+    root = orberad_telegram.__path__[0]
     from pathlib import Path
 
     for path in Path(root).rglob("*.py"):

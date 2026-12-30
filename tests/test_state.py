@@ -2,10 +2,10 @@
 
 import threading
 
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
 
-from actl_telegram.state import TOLD_MAX, Memory, Told
 from fakes import Clock
+from orberad_telegram.state import TOLD_MAX, Memory, Told
 
 
 def memory():

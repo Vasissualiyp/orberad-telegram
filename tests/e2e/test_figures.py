@@ -14,7 +14,7 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 from playwright.sync_api import expect
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -111,7 +111,7 @@ def test_the_pages(chat):
 def test_the_page_before_setup(tmp_path):
     home = plugins.home_with(ROOT, tmp_path / "home")
     with (
-        web.ServerProcess(env={"ACTL_HOME": str(home)}) as server,
+        web.ServerProcess(env={"ORBERAD_HOME": str(home)}) as server,
         browser.browser_page("chromium", browser.PHONE, "light") as page,
     ):
         browser.paired_page(server, page)

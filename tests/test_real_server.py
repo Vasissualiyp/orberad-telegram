@@ -54,7 +54,7 @@ def test_the_server_offers_its_commands_to_the_bot(chat):
 def test_a_restart_leaves_old_buttons_dead_and_asks_again(
     api, tmp_path, tmux_socket, real_tmux_bin
 ):
-    from agentctl_core.testing import web
+    from orberad.testing import web
 
     with serving(tmp_path, api, real_tmux_bin) as chat:
         chat.link()
@@ -63,7 +63,7 @@ def test_a_restart_leaves_old_buttons_dead_and_asks_again(
         mid, data = chat.alice.button("1 Yes", told["mid"])
         chat.server.stop()
         chat.alice.press(data, mid)  # while nobody listens
-        with web.ServerProcess(env={"ACTL_HOME": str(chat.home)}):
+        with web.ServerProcess(env={"ORBERAD_HOME": str(chat.home)}):
             api.wait(lambda: not api.chat(chat.alice.id)[mid]["markup"], 30)
             chat.still_asks(ref)
             chat.wait_message("asks for permission")
@@ -72,7 +72,7 @@ def test_a_restart_leaves_old_buttons_dead_and_asks_again(
 def test_the_web_routes_and_who_may_call_them(chat):
     device = chat.link()
     viewer_link = chat.post("/api/pair", {"via": "click", "viewer": True})["link"]
-    from agentctl_core.testing import web
+    from orberad.testing import web
 
     viewer = web.pair(chat.server.url, viewer_link)
     assert viewer.get("/api/x/telegram/status").status == 403
@@ -100,7 +100,7 @@ def test_the_web_routes_and_who_may_call_them(chat):
 
 
 def test_no_direct_request_links_or_unlinks_without_a_fresh_proof(chat):
-    from agentctl_core.auth.stepup import StepUp
+    from orberad.auth.stepup import StepUp
 
     device = chat.link()
     own = chat.http.get("/api/session").json()["device"]["id"]

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-telegram"
+name = "orberad-telegram"
 dynamic = ["version"]
 description = "See, read and answer your agents from a private Telegram chat with your own bot."
 readme = "README.md"
@@ -16,10 +16,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.version]
-path = "src/actl_telegram/__init__.py"
+path = "src/orberad_telegram/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_telegram"]
+packages = ["src/orberad_telegram"]
 
 [tool.ruff]
 line-length = 100

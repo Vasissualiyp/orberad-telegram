@@ -1,4 +1,4 @@
-"""A real `actl web serve` with the plugin, its fake agent, and the stand-in Bot API as Telegram.
+"""A real `orberad web serve` with the plugin, its fake agent, and the stand-in Bot API as Telegram.
 
 Everything lives in a temporary home with its own tmux server, which the test ends.
 """
@@ -14,9 +14,9 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import end_tmux, plugins, web
+from orberad.agents import records
+from orberad.kernel.paths import Paths
+from orberad.testing import end_tmux, plugins, web
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = "telegram.chat"
@@ -35,9 +35,9 @@ def toml(value) -> str:
 
 
 def prepare(tmp_path: Path, api, *, answers: bool = True, **plugin) -> Path:
-    """An ACTL_HOME with the plugin turned on and its token in a private file."""
+    """An ORBERAD_HOME with the plugin turned on and its token in a private file."""
     home = plugins.home_with(ROOT, tmp_path / "home")
-    paths = Paths.from_env({"ACTL_HOME": str(home)})
+    paths = Paths.from_env({"ORBERAD_HOME": str(home)})
     token = tmp_path / "bot-token"
     token.write_text(api.token + "\n")
     token.chmod(0o600)
@@ -57,7 +57,7 @@ class Chat:
 
     def __init__(self, server, api, home: Path, project: Path) -> None:
         self.server, self.api, self.home = server, api, home
-        self.paths = Paths.from_env({"ACTL_HOME": str(home)})
+        self.paths = Paths.from_env({"ORBERAD_HOME": str(home)})
         self.http = web.pair(server.url, server.pair_link)
         self.project = project
         project.mkdir(exist_ok=True)
@@ -123,15 +123,15 @@ class Chat:
         time.sleep(1.0)
         assert self.state(ref) == "needs_permission"
 
-    def actl(self, *args: str, env: dict | None = None) -> str:
-        """`actl` in a process of its own that no terminal is above: its shell ends at once."""
-        command = shlex.join([sys.executable, "-P", "-m", "agentctl_core", *args])
+    def orberad(self, *args: str, env: dict | None = None) -> str:
+        """`orberad` in a process of its own that no terminal is above: its shell ends at once."""
+        command = shlex.join([sys.executable, "-P", "-m", "orberad", *args])
         out = self.paths.state_dir / f"out-{time.monotonic_ns()}"
         set_env = "".join(f"export {k}={shlex.quote(v)}; " for k, v in (env or {}).items())
         done = f"{shlex.quote(str(out))}"
         script = f"{set_env}({command} </dev/null >{done}.tmp 2>&1; mv {done}.tmp {done}) &"
         subprocess.run(["sh", "-c", script], check=True)
-        until(out.exists, "actl to end")
+        until(out.exists, "orberad to end")
         return out.read_text()
 
 
@@ -139,9 +139,9 @@ class Chat:
 def serving(tmp_path: Path, api, tmux_bin: str, **options):
     """(the server's Chat); the tmux server of the home is ended afterwards."""
     home = prepare(tmp_path, api, **options)
-    env = {"ACTL_HOME": str(home)}
+    env = {"ORBERAD_HOME": str(home)}
     with pytest.MonkeyPatch.context() as patch:
-        patch.setenv("ACTL_HOME", str(home))
+        patch.setenv("ORBERAD_HOME", str(home))
         try:
             with web.ServerProcess(env=env) as server:
                 yield Chat(server, api, home, tmp_path / "demo-project")

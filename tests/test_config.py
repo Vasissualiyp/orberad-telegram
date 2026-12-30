@@ -4,8 +4,8 @@ import os
 
 import pytest
 
-from actl_telegram import config
 from fake_bot_api import make_token
+from orberad_telegram import config
 
 
 def test_defaults_are_off_and_point_at_telegram():

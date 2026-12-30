@@ -26,4 +26,4 @@ files = ["the token file you name (read only)", "<state>/plugins/telegram/"]
 programs = []
 
 [entry]
-python = "actl_telegram:contributor"
+python = "orberad_telegram:contributor"

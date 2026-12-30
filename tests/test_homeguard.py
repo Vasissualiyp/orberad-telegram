@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 import pytest
-from agentctl_core.testing import homeguard
+from orberad.testing import homeguard
 
 
 def test_a_child_with_a_home_that_is_not_temporary_is_refused():

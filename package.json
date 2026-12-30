@@ -1,9 +1,9 @@
 {
-  "name": "actl-telegram-dev",
+  "name": "orberad-telegram-dev",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Development tools for the browser code of actl-telegram. Nothing here is shipped.",
+  "description": "Development tools for the browser code of orberad-telegram. Nothing here is shipped.",
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",

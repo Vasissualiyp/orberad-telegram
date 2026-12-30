@@ -8,7 +8,7 @@ import json
 import shutil
 
 import pytest
-from agentctl_core.testing import web
+from orberad.testing import web
 
 from fake_bot_api import BOB
 from realserver import serving, until
@@ -45,9 +45,9 @@ def test_a_stranger_guessing_codes_gets_silence_and_locks_only_chat_codes(chat):
 
 def test_an_agent_is_refused_and_a_hidden_process_gets_a_link_that_cannot_answer(chat):
     chat.running()
-    refused = chat.actl("telegram", "pair", env={"ACTL_AGENT": "box1/linter"})
+    refused = chat.orberad("telegram", "pair", env={"ORBERAD_AGENT": "box1/linter"})
     assert "Code:" not in refused and "agent" in refused.lower()
-    made = chat.actl("telegram", "pair")
+    made = chat.orberad("telegram", "pair")
     code = made.split("Code: ")[1].split()[0]
     chat.says(f"/pair {code}")
     chat.wait_message("This chat is linked")
@@ -108,8 +108,8 @@ def test_the_token_is_nowhere_but_in_its_file(chat, status):
     sent = chat.http.post("/api/x/telegram/test", {"device": device})
     chat.api.wait(lambda: chat.api.calls("getUpdates"), 5)
     seen = [sent.body.decode(), json.dumps(chat.status())]
-    seen += [chat.actl("telegram", "status"), chat.actl("telegram", "status", "--json")]
-    seen += [chat.actl("doctor"), everything_written(chat)]
+    seen += [chat.orberad("telegram", "status"), chat.orberad("telegram", "status", "--json")]
+    seen += [chat.orberad("doctor"), everything_written(chat)]
     for text in seen:
         assert token not in text and secret not in text
 
@@ -140,6 +140,6 @@ def test_a_second_server_on_one_home_does_not_start(chat):
     """So one bot is never asked twice from one home; the lock file holds what core does not."""
     chat.link()
     with pytest.raises(AssertionError, match="already running"):
-        web.ServerProcess(env={"ACTL_HOME": str(chat.home)})
+        web.ServerProcess(env={"ORBERAD_HOME": str(chat.home)})
     chat.says("/status")
     chat.wait_message("Status")

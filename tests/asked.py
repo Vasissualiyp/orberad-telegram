@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
-from agentctl_core.model.types import Option, Prompt, QuestionPart
+from orberad.model.types import Option, Prompt, QuestionPart
 
 from harness import stamp
 

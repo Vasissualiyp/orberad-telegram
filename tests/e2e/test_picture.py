@@ -8,10 +8,10 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import sync_playwright
 
-from actl_telegram import picture
+from orberad_telegram import picture
 
 pytestmark = pytest.mark.e2e
 

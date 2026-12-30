@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as logic from '../../src/actl_telegram/static/logic.js';
+import * as logic from '../../src/orberad_telegram/static/logic.js';
 
 test('every state of the bot has a word and a colour', () => {
   const states = [
@@ -35,12 +35,12 @@ test('setup steps only while there is no working token', () => {
 
 test('the link of a code goes to the bot and nowhere else', () => {
   assert.equal(
-    logic.codeLink('actl_demo_bot', 'KMTW7349'),
-    'https://t.me/actl_demo_bot?start=KMTW7349',
+    logic.codeLink('orberad_demo_bot', 'KMTW7349'),
+    'https://t.me/orberad_demo_bot?start=KMTW7349',
   );
   assert.equal(logic.codeLink('', 'KMTW7349'), '');
   assert.equal(logic.codeLink('a/../b', 'KMTW7349'), '');
-  assert.match(logic.codeLink('actl_demo_bot', 'a&b'), /start=a%26b$/);
+  assert.match(logic.codeLink('orberad_demo_bot', 'a&b'), /start=a%26b$/);
 });
 
 test('time left counts down and stops at zero', () => {

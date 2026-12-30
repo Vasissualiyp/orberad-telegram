@@ -8,7 +8,7 @@ import pytest
 
 from fake_bot_api import FakeBotApi
 
-pytest_plugins = ["agentctl_core.testing.isolation", "agentctl_core.testing.homeguard"]
+pytest_plugins = ["orberad.testing.isolation", "orberad.testing.homeguard"]
 
 
 @pytest.fixture

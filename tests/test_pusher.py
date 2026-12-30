@@ -2,9 +2,9 @@
 
 import pytest
 
-from actl_telegram import pusher
 from asked import permission
 from harness import AppWorld
+from orberad_telegram import pusher
 
 
 @pytest.fixture

@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from actl_telegram import picture, say, shot
 from harness import AppWorld
+from orberad_telegram import picture, say, shot
 
 PNG = b"\x89PNG\r\n\x1a\nstand-in"
 BROWSER = """#!{python}

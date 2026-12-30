@@ -1,10 +1,10 @@
 """The panel of buttons, typed commands, and flows that ask and confirm."""
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_telegram import menu
 from harness import AppWorld
+from orberad_telegram import menu
 
 STALE = "Expired or already handled, start again."
 
@@ -49,7 +49,7 @@ def test_an_unknown_page_or_action_is_a_toast(w):
 def test_a_command_for_another_bot_is_left_alone(w):
     w.says("/menu@some_other_bot")
     assert w.count() == 0
-    w.says("/menu@Actl_Demo_Bot")
+    w.says("/menu@Orberad_Demo_Bot")
     assert w.count() == 1
 
 
