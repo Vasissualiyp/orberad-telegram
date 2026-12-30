@@ -1,0 +1,238 @@
+# What the bot can do. Schema: registry.py. /help and the /menu panel are made from this file.
+
+# ---------------------------------------------------------------- topics (help)
+[[topic]]
+id = "agents"
+title = "Your agents"
+intro = "See what runs, on this computer and on your others, and start or continue one."
+items = ["agents", "inbox", "agent", "turns", "screen", "status", "limits", "new", "continue"]
+
+[[topic]]
+id = "talking"
+title = "Writing to an agent"
+intro = "Reply to a message about an agent, begin with @name, or attach to one. Text that you type never answers a permission prompt: only its buttons do."
+items = ["attach", "detach"]
+
+[[topic]]
+id = "settings"
+title = "This chat"
+intro = "What the chat tells you and when."
+items = ["notify", "mute", "unpair"]
+
+[[topic]]
+id = "page"
+title = "Only on the page"
+intro = "Stopping, removing or trusting an agent or a folder, changing models and core settings: these are done on the web page, not here."
+items = []
+
+[[topic]]
+id = "states"
+title = "Agent states"
+intro = "What the symbols on an agent mean."
+items = []
+generated = true
+
+# ---------------------------------------------------------------- pages
+[[page]]
+id = "home"
+title = "Menu"
+label = "Menu"
+rows = [["inbox", "agents", "status"], ["new", "continue", "limits"], ["chat", "help"]]
+summary = "The things you do most"
+usage = "/menu"
+examples = ["/menu"]
+
+[[page]]
+id = "chat"
+title = "This chat"
+label = "This chat"
+topic = "settings"
+rows = [["notify", "mute"], ["detach", "unpair"]]
+summary = "Notifications, quiet time and the link"
+usage = "/menu, then This chat"
+examples = ["/menu"]
+
+# ---------------------------------------------------------------- agents
+[[action]]
+id = "agents"
+label = "Agents"
+command = "agents"
+run = { handler = "reading:agents" }
+topic = "agents"
+menu = true
+summary = "Agents on every machine"
+usage = "/agents"
+examples = ["/agents"]
+
+[[action]]
+id = "inbox"
+label = "Inbox"
+command = "inbox"
+run = { handler = "reading:inbox" }
+topic = "agents"
+menu = true
+summary = "Agents that need you, and unseen results"
+usage = "/inbox"
+examples = ["/inbox"]
+
+[[action]]
+id = "agent"
+label = "One agent"
+command = "agent"
+run = { handler = "reading:agent" }
+topic = "agents"
+summary = "What one agent does and waits for"
+usage = "/agent NAME"
+examples = ["/agent linter"]
+
+[[action]]
+id = "turns"
+label = "Last turns"
+command = "turns"
+run = { handler = "reading:turns" }
+topic = "agents"
+summary = "The last turns of an agent's conversation"
+usage = "/turns [NAME] [how many, up to 10]"
+examples = ["/turns linter", "/turns linter 5"]
+
+[[action]]
+id = "screen"
+label = "Screen"
+command = "screen"
+run = { handler = "shot:screen" }
+topic = "agents"
+summary = "What is on an agent's terminal"
+usage = "/screen [NAME] [lines]"
+examples = ["/screen linter", "/screen linter 80"]
+
+[[action]]
+id = "status"
+label = "Status"
+command = "status"
+run = { handler = "reading:status" }
+topic = "agents"
+menu = true
+summary = "Counts, machines that do not answer, projects"
+usage = "/status"
+examples = ["/status"]
+
+[[action]]
+id = "limits"
+label = "Limits"
+command = "limits"
+run = { handler = "reading:limits" }
+topic = "agents"
+menu = true
+summary = "Usage limits and when they reset"
+usage = "/limits"
+examples = ["/limits"]
+
+[[action]]
+id = "new"
+label = "New agent"
+command = "new"
+run = { handler = "newagent:start" }
+args = [
+  { name = "place", prompt = "Where?", choices_from = "places" },
+  { name = "kind", prompt = "Which kind?", choices_from = "kinds" },
+  { name = "prompt", prompt = "What should it do?" },
+]
+confirm = true
+mutates = true
+topic = "agents"
+menu = true
+summary = "Start an agent"
+usage = "/new"
+examples = ["/new"]
+
+[[action]]
+id = "continue"
+label = "Continue limited"
+command = "continue"
+run = { handler = "newagent:resume_limited" }
+confirm = true
+mutates = true
+topic = "agents"
+menu = true
+summary = "Continue agents whose usage limit has ended"
+usage = "/continue"
+examples = ["/continue"]
+
+# ---------------------------------------------------------------- writing
+[[action]]
+id = "attach"
+label = "Attach"
+command = "attach"
+run = { handler = "attach:attach" }
+topic = "talking"
+menu = true
+summary = "Write to one agent until you detach"
+usage = "/attach NAME, or /attach to see which"
+examples = ["/attach linter"]
+
+[[action]]
+id = "detach"
+label = "Detach"
+command = "detach"
+run = { handler = "attach:detach" }
+topic = "talking"
+menu = true
+summary = "Stop writing to the attached agent"
+usage = "/detach"
+examples = ["/detach"]
+
+# ---------------------------------------------------------------- this chat
+[[action]]
+id = "notify"
+label = "Notifications"
+command = "notify"
+run = { handler = "prefs:notify" }
+topic = "settings"
+menu = true
+summary = "What you are told of, quiet hours and mute"
+usage = "/notify, /notify quiet 22:00-07:00, /notify quiet off"
+examples = ["/notify", "/notify quiet 23:00-06:30"]
+
+[[action]]
+id = "mute"
+label = "Mute"
+command = "mute"
+run = { handler = "prefs:mute" }
+topic = "settings"
+menu = true
+summary = "No notifications for a while"
+usage = "/mute [30m|2h|off]"
+examples = ["/mute 30m", "/mute off"]
+
+[[action]]
+id = "unpair"
+label = "Unlink"
+command = "unpair"
+run = { handler = "prefs:unpair" }
+confirm = true
+mutates = true
+topic = "settings"
+summary = "Unlink this chat"
+usage = "/unpair"
+examples = ["/unpair"]
+
+[[action]]
+id = "menu"
+label = "Menu"
+command = "menu"
+aliases = ["start"]
+run = { page = "home" }
+menu = true
+summary = "A panel of buttons"
+usage = "/menu"
+examples = ["/menu"]
+
+[[action]]
+id = "help"
+label = "Help"
+command = "help"
+run = { handler = "help:show" }
+menu = true
+summary = "What the bot can do"
+usage = "/help, /help TOPIC, /help COMMAND"
+examples = ["/help", "/help attach"]

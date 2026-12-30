@@ -1,0 +1,29 @@
+manifest = 1
+id = "telegram"
+name = "Telegram"
+version = "0.1.1"
+description = "See, read and answer your agents from a private Telegram chat with your own bot."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.18,<2"
+
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "Telegram bot", reason = "your own bot, made with BotFather; its token goes into a file", setting = "token_file" },
+]
+
+[uses]
+network = ["HTTPS to api.telegram.org: everything shown in the chat, and what you write there"]
+files = ["the token file you name (read only)", "<state>/plugins/telegram/"]
+programs = []
+
+[entry]
+python = "actl_telegram:contributor"

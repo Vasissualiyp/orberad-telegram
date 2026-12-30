@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Repository checks. Needs an environment with agentctl-core and its dev tools installed
+# (uv pip install -e '../agentctl-core[dev]'); PYTHON names its interpreter (default python3).
+#   scripts/check lint | unit [ARGS] | js | e2e [ARGS] | fast (lint, unit, js) | full (fast, e2e)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-python3}
+
+run_lint() {
+  "$PY" -m ruff format --check .
+  "$PY" -m ruff check .
+  [[ -d node_modules ]] || npm ci --no-audit --no-fund --loglevel=error
+  npx --no-install eslint .
+  npx --no-install prettier --check --log-level warn .
+}
+run_unit() { "$PY" -m pytest -q -m "not e2e" "$@"; }
+run_js() {
+  local files=(tests/js/*.test.mjs)
+  # an unmatched pattern stays as it is: then there is no test, which is a failure
+  [[ -e ${files[0]} ]] || { echo "check js: no tests found in tests/js" >&2; return 1; }
+  node --test "${files[@]}"
+}
+run_e2e() {
+  # one browser run at a time on this machine, shared with agentctl-core's own checks
+  local dir="${XDG_RUNTIME_DIR:-/tmp}/actl-e2e-slots-$(id -u)" slot=$((${ACTL_E2E_SLOTS:-1} - 1))
+  mkdir -p "$dir"
+  flock -w 1800 "$dir/slot.$slot" "$PY" -m pytest -q -m e2e "$@"
+}
+
+mode=${1:-fast}
+shift || true
+case "$mode" in
+  lint) run_lint ;;
+  unit) run_unit "$@" ;;
+  js) run_js ;;
+  e2e) run_e2e "$@" ;;
+  fast) run_lint; run_unit "$@"; run_js ;;
+  full) run_lint; run_unit; run_js; run_e2e ;;
+  *) echo "usage: scripts/check lint|unit|js|e2e|fast|full [pytest args]" >&2; exit 2 ;;
+esac
+echo "check $mode: ok"

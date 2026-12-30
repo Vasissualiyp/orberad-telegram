@@ -1,0 +1,156 @@
+/* The Telegram page. Colours and sizes come from the theme. */
+.tg-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: 720px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tg-section,
+.tg-box,
+.tg-chat,
+.tg-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.tg-page h2 {
+  margin: var(--s2) 0 0;
+  font-size: var(--t-lg, 1.1rem);
+}
+
+.tg-page h3,
+.tg-page p {
+  margin: 0;
+}
+
+.tg-box,
+.tg-chat {
+  align-self: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: var(--s3);
+}
+
+.tg-chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  align-self: stretch;
+}
+
+.tg-state strong::before {
+  content: '●';
+  margin-right: 0.3em;
+}
+
+.tg-ok {
+  color: color-mix(in srgb, #1a7f37 80%, var(--text, currentcolor));
+}
+
+.tg-warn,
+.tg-bad {
+  color: color-mix(in srgb, #b35900 70%, var(--text, currentcolor));
+}
+
+.tg-bad {
+  color: color-mix(in srgb, #c62828 75%, var(--text, currentcolor));
+}
+
+.tg-muted {
+  color: var(--muted);
+}
+
+.tg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.tg-page .btn,
+.tg-page input[type='time'],
+.tg-field input {
+  min-height: 40px;
+}
+
+.tg-page a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.tg-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.tg-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.tg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 40px;
+}
+
+.tg-check input {
+  width: 20px;
+  height: 20px;
+}
+
+.tg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1, 4px);
+}
+
+.tg-code {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.tg-steps {
+  padding-left: 1.4em;
+  margin: 0;
+  align-self: stretch;
+}
+
+.tg-steps li {
+  margin-bottom: var(--s2);
+}
+
+.tg-pre {
+  margin: var(--s2) 0;
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  white-space: pre-wrap;
+}
+
+.tg-page legend {
+  padding: 0;
+}
