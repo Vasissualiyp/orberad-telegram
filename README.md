@@ -1,5 +1,7 @@
 # orberad-telegram
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 See, read and answer your coding agents from a private Telegram chat with your own bot. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
 
